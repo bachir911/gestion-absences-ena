@@ -1,0 +1,42 @@
+<h2 class="text-2xl font-semibold mb-6">Gestion des demandes d'absence</h2>
+
+<div class="flex justify-end mb-4">
+  <button pButton label="Nouvelle demande" icon="pi pi-plus" class="p-button-success" (click)="openDialog()"></button>
+</div>
+
+<p-table [value]="absences" responsiveLayout="scroll" class="shadow-md">
+  <ng-template pTemplate="header">
+    <tr>
+      <th>Nom</th>
+      <th>Date début</th>
+      <th>Date fin</th>
+      <th>Motif</th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-absence>
+    <tr>
+      <td>{{ absence.nom }}</td>
+      <td>{{ absence.dateDebut | date: 'dd/MM/yyyy' }}</td>
+      <td>{{ absence.dateFin | date: 'dd/MM/yyyy' }}</td>
+      <td>{{ absence.motif }}</td>
+    </tr>
+  </ng-template>
+</p-table>
+
+<p-dialog header="Nouvelle demande d'absence" [(visible)]="showDialog" [modal]="true" [style]="{ width: '400px' }">
+  <div class="flex flex-col gap-4">
+    <input pInputText placeholder="Nom" [(ngModel)]="newDemande.nom" />
+
+    <div class="flex gap-2">
+      <p-calendar [(ngModel)]="newDemande.dateDebut" dateFormat="dd/mm/yy" placeholder="Date début"></p-calendar>
+      <p-calendar [(ngModel)]="newDemande.dateFin" dateFormat="dd/mm/yy" placeholder="Date fin"></p-calendar>
+    </div>
+
+    <textarea pInputTextarea placeholder="Motif" [(ngModel)]="newDemande.motif"></textarea>
+  </div>
+
+  <ng-template pTemplate="footer">
+    <button pButton label="Annuler" icon="pi pi-times" class="p-button-text" (click)="showDialog=false"></button>
+    <button pButton label="Enregistrer" icon="pi pi-check" class="p-button-primary" (click)="saveDemande()"></button>
+  </ng-template>
+</p-dialog>

@@ -1,0 +1,18 @@
+<h2 class="text-2xl font-semibold mb-6">Tableau de bord</h2>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+  <p-card header="Absences" subheader="En attente" class="shadow-md">
+    <p class="text-lg font-semibold text-blue-600">{{ stats.absences }}</p>
+    <p>Demandes en attente</p>
+  </p-card>
+
+  <p-card header="Congés" subheader="Validés" class="shadow-md">
+    <p class="text-lg font-semibold text-green-600">{{ stats.conges }}</p>
+    <p>Congés approuvés</p>
+  </p-card>
+
+  <p-card header="Anniversaires du mois" class="shadow-md">
+    <p class="text-lg font-semibold text-pink-600">{{ stats.anniversaires }}</p>
+    <p>Employés à fêter 🎉</p>
+  </p-card>
+</div>

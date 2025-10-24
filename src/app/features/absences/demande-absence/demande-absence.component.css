@@ -1,0 +1,15 @@
+:host {
+  display: block;
+  padding: 1rem;
+}
+
+p-table {
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+p-dialog ::ng-deep .p-dialog-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}

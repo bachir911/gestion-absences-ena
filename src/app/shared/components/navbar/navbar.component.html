@@ -1,0 +1,54 @@
+<!-- <div class="flexed top-0 left-0 right-0 z-50 bg-blue-700 shadow text-white p-3">
+
+  <div class="flex items-center gap-3 cursor-pointer">
+    <img src="./assets/logo.jpeg" alt="logo" class="inline h-8 rounded-md"/>
+  </div>
+
+  <div class="flex items-center gap-4 relative user-menu ml-auto">
+    <button
+      class="rounded-full w-8 h-8 bg-gray-300 flex items-center justify-center shadow
+      hover:bg-black transition text-gray-700 font-bold  "
+      (click)="toggleUserMenu()">
+
+      <i class="pi pi-user text-black text-xl"></i>
+    </button>
+  </div>
+
+</div> -->
+
+
+<div class="flex items-center justify-between fixed top-0 left-0 right-0 z-50 bg-blue-700 shadow text-white p-3">
+  <!-- Logo -->
+  <div class="flex items-center gap-3 cursor-pointer">
+    <img src="./assets/logo.jpeg" alt="logo" class="h-10 w-auto rounded-md" />
+    <h1 class="text-lg font-semibold">École Nationale d'Administration</h1>
+  </div>
+
+  <!-- Menu utilisateur -->
+  <div class="flex items-center gap-4 relative user-menu ml-auto">
+    <button
+      class="rounded-full w-10 h-10 bg-white flex items-center justify-center shadow hover:bg-gray-200 transition"
+      (click)="toggleUserMenu()">
+      <i class="pi pi-user text-blue-700 text-xl"></i>
+    </button>
+
+    <!-- Menu déroulant -->
+    <div
+      *ngIf="isUserMenuOpen"
+      class="absolute right-0 mt-12 w-48 bg-white rounded-lg shadow-lg text-gray-800 py-2 animate-fade-in">
+      <a routerLink="/dashboard" class="block px-4 py-2 hover:bg-gray-100">
+        <i class="pi pi-home mr-2"></i> Tableau de bord
+      </a>
+      <a routerLink="/demandes-absences" class="block px-4 py-2 hover:bg-gray-100">
+        <i class="pi pi-calendar-minus mr-2"></i> Demandes d'absence
+      </a>
+      <a routerLink="/anniversaires" class="block px-4 py-2 hover:bg-gray-100">
+        <i class="pi pi-gift mr-2"></i> Anniversaires
+      </a>
+      <hr />
+      <button (click)="logout()" class="w-full text-left px-4 py-2 hover:bg-red-100 text-red-600">
+        <i class="pi pi-sign-out mr-2"></i> Déconnexion
+      </button>
+    </div>
+  </div>
+</div>
